@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examen — La Materia y sus Transformaciones · UANL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="examen_quimica.css">
+</head>
+<body>
+
+  <!-- ══════════════ PARTÍCULAS DE FONDO ══════════════ -->
+  <canvas id="canvas-bg"></canvas>
+
+  <!-- ══════════════════════ PANTALLA INICIO ══════════════════════ -->
+  <section id="screen-home">
+
+    <div class="home-inner">
+
+      <div class="home-label">UANL · Bachillerato · Química</div>
+
+      <h1 class="home-title">
+        <span class="title-line">La Materia</span>
+        <span class="title-line accent">y sus</span>
+        <span class="title-line">Transformaciones</span>
+      </h1>
+
+      <p class="home-desc">
+        Repaso completo de los fundamentos de la química: clasificación de la materia,
+        estructura atómica, tabla periódica, enlaces químicos, formulación de compuestos
+        inorgánicos y energía. Basado en el libro oficial de la <strong>UANL</strong> —
+        María del Pilar Vera Arreola &amp; Raúl Zárate Hernández.
+      </p>
+
+      <div class="home-stats">
+        <div class="stat-pill">⚗️ <span>4 Etapas</span></div>
+        <div class="stat-pill">❓ <span>20 preguntas aleatorias</span></div>
+        <div class="stat-pill">🎯 <span>Calificación / 100</span></div>
+        <div class="stat-pill">⏱ <span>Sin límite de tiempo</span></div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-outline" id="btn-guia" href="UANLLAMATERIAyTRANSFORMACIONES.pdf" target="_blank" download>
+          <span class="btn-icon">📄</span> Ver Guía
+        </a>
+        <button class="btn btn-primary" onclick="iniciarExamen()">
+          <span class="btn-icon">🚀</span> Iniciar Examen
+        </button>
+      </div>
+
+      <div class="love-note">
+        💛 Para la pequeña de Mau, suerte en tu examen
+      </div>
+
+    </div>
+
+    <!-- Molécula decorativa -->
+    <div class="molecule-deco" aria-hidden="true">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <line x1="150" y1="150" x2="80"  y2="90"  stroke="rgba(251,191,36,.35)" stroke-width="2"/>
+        <line x1="150" y1="150" x2="220" y2="90"  stroke="rgba(251,191,36,.35)" stroke-width="2"/>
+        <line x1="150" y1="150" x2="80"  y2="210" stroke="rgba(251,191,36,.35)" stroke-width="2"/>
+        <line x1="150" y1="150" x2="220" y2="210" stroke="rgba(251,191,36,.35)" stroke-width="2"/>
+        <line x1="150" y1="150" x2="150" y2="60"  stroke="rgba(251,191,36,.35)" stroke-width="2"/>
+        <circle cx="150" cy="150" r="22" fill="#1e3a5f" stroke="rgba(251,191,36,.8)" stroke-width="2.5"/>
+        <text x="150" y="156" text-anchor="middle" font-size="13" fill="#fbbf24" font-family="IBM Plex Mono">H₂O</text>
+        <circle cx="80"  cy="90"  r="14" fill="#0f2744" stroke="rgba(96,165,250,.7)" stroke-width="2"/>
+        <text x="80"  y="95"  text-anchor="middle" font-size="10" fill="#93c5fd" font-family="IBM Plex Mono">O</text>
+        <circle cx="220" cy="90"  r="14" fill="#0f2744" stroke="rgba(52,211,153,.7)" stroke-width="2"/>
+        <text x="220" y="95"  text-anchor="middle" font-size="10" fill="#6ee7b7" font-family="IBM Plex Mono">H</text>
+        <circle cx="80"  cy="210" r="14" fill="#0f2744" stroke="rgba(52,211,153,.7)" stroke-width="2"/>
+        <text x="80"  y="215" text-anchor="middle" font-size="10" fill="#6ee7b7" font-family="IBM Plex Mono">H</text>
+        <circle cx="220" cy="210" r="14" fill="#0f2744" stroke="rgba(249,115,22,.7)" stroke-width="2"/>
+        <text x="220" y="215" text-anchor="middle" font-size="10" fill="#fdba74" font-family="IBM Plex Mono">C</text>
+        <circle cx="150" cy="60"  r="14" fill="#0f2744" stroke="rgba(167,139,250,.7)" stroke-width="2"/>
+        <text x="150" y="65"  text-anchor="middle" font-size="10" fill="#c4b5fd" font-family="IBM Plex Mono">N</text>
+      </svg>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════ PANTALLA EXAMEN ══════════════════════ -->
+  <section id="screen-exam" style="display:none">
+
+    <header class="exam-header">
+      <div class="exam-logo">⚗️ UANL · Química</div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="progress-text" id="progress-text">0 / 20 respondidas</div>
+      </div>
+    </header>
+
+    <div class="exam-body" id="exam-body"></div>
+
+    <footer class="exam-footer">
+      <span class="footer-count">Respondidas: <strong id="ans-count">0</strong> / 20</span>
+      <button class="btn btn-primary btn-sm" id="btn-terminar" onclick="terminarExamen()" disabled>
+        ✅ Terminar
+      </button>
+    </footer>
+
+  </section>
+
+  <!-- ══════════════════════ PANTALLA RESULTADOS ══════════════════════ -->
+  <section id="screen-results" style="display:none">
+
+    <div class="results-top">
+      <div class="score-ring-wrap">
+        <svg viewBox="0 0 160 160" class="score-svg">
+          <circle cx="80" cy="80" r="70" class="ring-track"/>
+          <circle cx="80" cy="80" r="70" class="ring-fill" id="ring-fill"/>
+        </svg>
+        <div class="score-center" id="score-center">—</div>
+      </div>
+      <div class="result-text-wrap">
+        <div class="result-emoji" id="result-emoji">—</div>
+        <div class="result-label" id="result-label">—</div>
+        <div class="result-sub"   id="result-sub">—</div>
+      </div>
+    </div>
+
+    <div class="stats-strip">
+      <div class="sstat"><span class="sval green" id="ss-ok">—</span><span class="slbl">Correctas</span></div>
+      <div class="sstat"><span class="sval red"   id="ss-bad">—</span><span class="slbl">Incorrectas</span></div>
+      <div class="sstat"><span class="sval gold"  id="ss-sc">—</span><span class="slbl">Calificación</span></div>
+    </div>
+
+    <div class="incorrect-section" id="incorrect-section"></div>
+
+    <div class="results-footer">
+      <button class="btn btn-primary" onclick="reiniciar()">🔁 Nuevo Examen</button>
+    </div>
+
+  </section>
+
+  <script src="examen_quimica.js"></script>
+</body>
+</html>
